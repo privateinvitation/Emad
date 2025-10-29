@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة حفلة خاصة</title>
+    
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل خط Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات أساسية (تصميم ستوري 9:16) */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            /* خلفية رمادية فاتحة خارج الحاوية الرئيسية */
+            background: #f3f4f6; /* Gray-100 */
+            font-family: 'Tajawal', sans-serif;
+            color: #1f2937; 
+            /* لضمان العرض الصحيح على الحاسوب */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* --- 3. حاوية المحتوى (تم التعديل لتناسب 9:16) --- */
+        .content-container {
+            position: relative;
+            z-index: 10;
+            
+            /* أبعاد الستوري */
+            width: 100%;
+            max-width: 450px; /* عرض ستوري الهاتف */
+            height: 100vh; /* ارتفاع كامل الشاشة (يمكن تعديله ل 900px مثلاً) */
+            max-height: 100vh; /* تحديد ارتفاع أقصى */
+            
+            margin: 0 auto; /* توسيط أفقي */
+            
+            background: #ffffff; /* خلفية بيضاء نقية */
+            
+            border-radius: 0; /* لا يوجد انحناء على الهاتف */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* ظل ناعم */
+            
+            padding: 20px; /* تقليل البادينج */
+            box-sizing: border-box;
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            
+            /* إضافة سكرول إذا زاد المحتوى عن الطول */
+            overflow-y: auto;
+            /* لإخفاء شريط السكرول الافتراضي */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE 10+ */
+        }
+        .content-container::-webkit-scrollbar { 
+            display: none; /* Chrome, Safari, Opera*/
+        }
+
+        /* تعديل التصميم للشاشات الأكبر (الحاسوب) */
+        @media (min-width: 640px) {
+            .content-container {
+                border-radius: 10px; /* إرجاع الانحناء */
+                height: 95vh; /* تقليل الارتفاع قليلاً */
+                max-height: 900px; /* تحديد ارتفاع أقصى */
+            }
+        }
+
+
+        /* --- 2. ستايل الصورة (تم التصغير) --- */
+        .profile-image-glow {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            transition: transform 0.4s ease;
+            border: 3px solid #fff; 
+        }
+        .profile-image-glow:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- 5. ستايل العبارة (تم التصغير) --- */
+        .invitation-text {
+            background: linear-gradient(to right, #c084fc, #9333ea, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            font-size: 1.2rem; /* تصغير الخط (تم التعديل) */
+            margin-top: 20px;
+            line-height: 1.4; /* (تم التعديل) */
+            text-shadow: 0 0 8px rgba(192, 132, 252, 0.7); 
+            font-weight: bold;
+            position: relative; 
+            padding-bottom: 8px; 
+            display: inline-block;
+        }
+        
+        .invitation-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 5%; 
+            width: 90%; 
+            height: 3px;
+            background-image: linear-gradient(to right, #c084fc, #9333ea, #a855f7);
+        }
+        
+
+        /* --- 6. العداد التنازلي (تم التصغير) --- */
+        .countdown-container {
+            display: flex;
+            flex-wrap: nowrap; /* منع الالتفاف */
+            justify-content: center;
+            gap: 10px; /* تقليل الفجوة */
+            margin-top: 25px;
+            width: 100%; 
+            direction: ltr; 
+            padding: 0 5px; 
+            box-sizing: border-box; 
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 8px; /* تقليل الانحناء */
+            padding: 10px 5px; /* تقليل البادينج */
+            width: 75px; /* تصغير العرض */
+            text-align: center;
+            border: 1px solid #e5e7eb; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+            flex-shrink: 1; /* السماح بالانكماش */
+            flex-grow: 1; 
+            max-width: 80px; 
+        }
+        
+        .countdown-number {
+            font-size: 1.8rem; /* تصغير الأرقام */
+            font-weight: 800; 
+            color: #EF4444; 
+            text-shadow: 0 0 5px rgba(239, 68, 68, 0.7); 
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.7rem; /* تصغير العناوين */
+            font-weight: 700; 
+            color: #991B1B; 
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* --- 7. الخط الفاصل --- */
+        .divider-line {
+            width: 80%;
+            height: 2px; 
+            background: #e5e7eb; 
+            margin-top: 30px; /* زيادة المسافة */
+            margin-bottom: 25px;
+        }
+
+        /* --- 8. عناوين الأقسام (تم التصغير) --- */
+        .section-title {
+            font-size: 1.5rem; /* تصغير العنوان (تم التعديل) */
+            font-weight: 700;
+            color: #4b5563; 
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* --- 9. حاوية الخريطة (تم التعديل - أسود وأكبر) --- */
+        /* (تم حذف الستايلات القديمة .map-link, .map-placeholder, .map-placeholder-icon, .map-placeholder-text) */
+
+        /* --- (جديد) زر الخريطة التفاعلي --- */
+        .map-button-link {
+            display: block;
+            width: 90%; /* نفس عرض حاوية الأزرار */
+            max-width: 400px; /* نفس عرض حاوية الأزرار */
+            text-decoration: none;
+            margin-top: 10px; /* نفس مسافة الخريطة القديمة */
+        }
+        
+        .map-button-cta {
+            /* نسخ الستايل من .rsvp-button */
+            padding: 12px 15px;
+            font-size: 1rem; 
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            
+            /* الألوان المطلوبة */
+            background: #1f2937; /* أسود */
+            color: #FFD700; /* ذهبي */
+            
+            /* لضمان العرض الصحيح */
+            display: block;
+            width: 100%;
+        }
+        
+        .map-button-cta:hover {
+            background: #374151; /* أسود أفتح عند التمرير */
+            color: #FFF; /* أبيض عند التمرير */
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+
+        /* --- 10. أزرار تأكيد الحضور --- */
+        .rsvp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* تقليل الفجوة */
+            width: 90%; /* زيادة العرض */
+            max-width: 400px; 
+            margin-top: 15px;
+        }
+        .rsvp-button {
+            padding: 12px 15px; /* تقليل البادينج */
+            font-size: 1rem; /* تصغير الخط */
+            font-weight: 700;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-accept {
+            background: linear-gradient(to right, #10B981, #059669); 
+        }
+        .btn-accept:hover {
+            background: linear-gradient(to right, #34D399, #10B981);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+        }
+        .btn-decline {
+            background: linear-gradient(to right, #EF4444, #DC2626); 
+        }
+        .btn-decline:hover {
+            background: linear-gradient(to right, #F87171, #EF4444);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(239, 68, 68, 0.4);
+        }
+
+        /* --- 11. رسالة الشكر --- */
+        .confirmation-message {
+            margin-top: 15px;
+            font-size: 1.1rem; /* تصغير الخط */
+            font-weight: 500;
+            height: 25px; 
+            transition: all 0.3s ease;
+        }
+
+        /* --- 12. الخاتمة --- */
+        .footer-text {
+            margin-top: 30px;
+            font-size: 1.25rem; /* تصغير الخط */
+            font-weight: 500;
+            color: #4b5563; 
+            font-style: italic;
+        }
+
+        /* --- ستايل الأيقونات (تم التصغير) --- */
+        .icon-svg {
+            width: 1.25rem; /* 20px (تصغير) (تم التعديل) */
+            height: 1.25rem; /* 20px (تصغير) (تم التعديل) */
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 8px; 
+            fill: #6b21a8; 
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem; /* 18px (تصغير) (تم التعديل) */
+            color: #111827; 
+            margin-bottom: 12px;
+            font-weight: 500; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- حاوية المحتوى (الورقة) -->
+    <div class="content-container">
+        
+        <!-- الصورة الشخصية (تم تصغيرها) -->
+        <div class="w-full flex justify-center pt-4">
+            <img src="https://imgur.com/2TiUbM2.png" 
+                 alt="صورة المحتفى به"
+                 class="w-32 h-32 md:w-40 md:h-40 object-cover rounded-full profile-image-glow"> <!-- تصغير الصورة -->
+        </div>
+
+        <!-- العبارة البنفسجية -->
+        <p class="invitation-text">بكل حب، أتشرف بدعوتك لحضور حفلتنا الجميلة</p>
+
+        <!-- العداد التنازلي -->
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <div id="days" class="countdown-number">00</div>
+                <div class="countdown-label">أيام</div>
+            </div>
+            <div class="countdown-item">
+                <div id="hours" class="countdown-number">00</div>
+                <div class="countdown-label">ساعات</div>
+            </div>
+            <div class="countdown-item">
+                <div id="minutes" class="countdown-number">00</div>
+                <div class="countdown-label">دقائق</div>
+            </div>
+            <div class="countdown-item">
+                <div id="seconds" class="countdown-number">00</div>
+                <div class="countdown-label">ثواني</div>
+            </div>
+        </div>
+        
+        <!-- الخط الفاصل -->
+        <div class="divider-line"></div>
+
+        <!-- قسم التاريخ والوقت (تم تصغير الخط) -->
+        <div class="info-item">
+            <!-- أيقونة التقويم -->
+            <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zM5 8V6h14v2H5z"/></svg>
+            <span>يوم الخميس، 30 أكتوبر 2025</span>
+        </div>
+        
+        <!-- أيقونة الساعة -->
+        <div class="info-item">
+            <!-- أيقونة الساعة -->
+            <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <span>الساعة 10:00 مساءً</span>
+        </div>
+
+        <!-- أيقونة الموقع -->
+        <div class="info-item">
+            <!-- أيقونة الموقع -->
+            <svg class="icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>شالية غذية - العفجة</span>
+        </div>
+
+        <!-- --- قسم الخريطة (رابط تفاعلي أسود وأكبر) --- -->
+        <!-- (تم حذف الرابط والمربع الأسود القديم) -->
+
+        <!-- --- (جديد) زر الخريطة التفاعلي --- -->
+        <a href="https://maps.app.goo.gl/U5tNtCStMs2VrL2C9" target="_blank" rel="noopener noreferrer" class="map-button-link">
+            <div class="map-button-cta">
+                أضغط هنا للحصول على الاتجاهات
+            </div>
+        </a>
+
+
+        <!-- --- قسم تأكيد الحضور (تم تصغير العنوان) --- -->
+        <h2 class="section-title">هل ستأتي؟</h2>
+        <div class="rsvp-buttons" id="rsvpButtons">
+            <button class="rsvp-button btn-accept" onclick="sendWhatsApp('accept')">سأحضر بالتأكيد</button>
+            <button class="rsvp-button btn-decline" onclick="sendWhatsApp('decline')">أعتذر عن الحضور</button>
+        </div>
+        
+        <!-- رسالة الشكر -->
+        <div id="confirmationMessage" class="confirmation-message"></div>
+
+        <!-- الخاتمة -->
+        <p class="footer-text">ولا تكتمل الفرحة الا بوجودك 😍😍</p>
+        
+        <!-- مسافة إضافية في الأسفل لسهولة السكرول -->
+        <div style="height: 50px;"></div>
+
+    </div> 
+
+    <script>
+        // --- العداد التنازلي ---
+        // التاريخ المستهدف: 30 أكتوبر 2025 الساعة 10 مساءً
+        const countdownDate = new Date("2025-10-30T22:00:00").getTime();
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            if (distance < 0) {
+                clearInterval(countdownFunction);
+                const container = document.querySelector('.countdown-container');
+                if(container) container.innerHTML = "<div style='color: #4ADE80; font-size: 1.5rem; font-weight: bold; width: 100%;'>الحفلة بدأت!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // التحقق من وجود العناصر قبل تحديثها
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (daysEl) daysEl.innerText = days.toString().padStart(2, '0');
+            if (hoursEl) hoursEl.innerText = hours.toString().padStart(2, '0');
+            if (minutesEl) minutesEl.innerText = minutes.toString().padStart(2, '0');
+            if (secondsEl) secondsEl.innerText = seconds.toString().padStart(2, '0');
+
+        }, 1000);
+
+        // --- إرسال رسالة واتساب ---
+        function sendWhatsApp(response) {
+            const messageEl = document.getElementById("confirmationMessage");
+            const rsvpButtons = document.getElementById('rsvpButtons');
+            const phoneNumber = "966509247230"; // رقم الجوال مع مفتاح الدولة (بدون +)
+
+            let messageText = "";
+
+            if (response === 'accept') {
+                messageText = "أهلاً! أؤكد حضوري للحفلة. شكراً للدعوة.";
+                // رسالة تأكيد محلية
+                if (messageEl) {
+                    messageEl.innerText = "رائع! سيتم نقلك للواتساب لتأكيد حضورك.";
+                    messageEl.style.color = "#34D399";
+                    messageEl.style.textShadow = "0 0 8px rgba(52, 211, 153, 0.7)";
+                }
+            } else {
+                messageText = "أهلاً. أعتذر عن عدم تمكني من حضور الحفلة. شكراً لدعوتي.";
+                // رسالة تأكيد محلية
+                if (messageEl) {
+                    messageEl.innerText = "نأسف لذلك. سيتم نقلك للواتساب لإرسال اعتذارك.";
+                    messageEl.style.color = "#F87171";
+                    messageEl.style.textShadow = "0 0 8px rgba(248, 113, 113, 0.7)";
+                }
+            }
+            
+            // إخفاء الأزرار
+            if (rsvpButtons) {
+                rsvpButtons.style.display = 'none';
+            }
+
+            // إنشاء رابط الواتساب
+            const encodedMessage = encodeURIComponent(messageText);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+
+            // فتح الرابط في نافذة جديدة بعد ثانيتين لإعطاء المستخدم فرصة لقراءة الرسالة
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
+
+
